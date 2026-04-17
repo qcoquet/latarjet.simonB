@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocole Rééducation — Butée de Latarjet | KSL</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ksl-blue: #1a3a5c;
+    --ksl-blue-light: #2563a8;
+    --phase1: #2563a8;
+    --phase1-light: #dbeafe;
+    --phase2: #16a34a;
+    --phase2-light: #dcfce7;
+    --phase3: #d97706;
+    --phase3-light: #fef3c7;
+    --phase4: #dc2626;
+    --phase4-light: #fee2e2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 2px 12px rgba(26,58,92,0.10);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Open Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header {
+    background: linear-gradient(135deg, var(--ksl-blue) 0%, var(--ksl-blue-light) 100%);
+    color: white; padding: 0; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 20px rgba(26,58,92,0.25);
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 20px; }
+  .logo-zone { width: 80px; height: 60px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: rgba(255,255,255,0.7); text-align: center; flex-shrink: 0; border: 1px dashed rgba(255,255,255,0.3); }
+  .logo-zone img { height: 60px; width: auto; border-radius: 8px; }
+  .header-title h1 { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
+  .header-title p { font-size: 0.82rem; opacity: 0.8; margin-top: 3px; }
+
+  .alert-24h {
+    background: linear-gradient(90deg, #dc2626, #b91c1c); color: white; text-align: center;
+    padding: 10px 20px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.88rem;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
+
+  .reco-section { background: white; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 36px; overflow: hidden; border: 1px solid var(--border); }
+  .reco-header { background: linear-gradient(135deg, var(--ksl-blue), var(--ksl-blue-light)); color: white; padding: 18px 24px; display: flex; align-items: center; gap: 12px; }
+  .reco-header h2 { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .reco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; }
+  .reco-item { padding: 20px 24px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+  .reco-item h3 { font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--ksl-blue); margin-bottom: 8px; }
+  .reco-item p { font-size: 0.83rem; color: var(--text-light); line-height: 1.6; }
+  .reco-item.alert-item { background: #fff5f5; border-left: 4px solid var(--phase4); }
+  .reco-item.alert-item h3 { color: var(--phase4); }
+
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; align-items: center; }
+  .filters-label { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
+  .filter-btn { padding: 8px 18px; border-radius: 50px; border: 2px solid var(--border); background: white; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: all 0.2s; color: var(--text-light); }
+  .filter-btn.active { color: white; border-color: transparent; }
+  .filter-btn[data-phase="all"].active { background: var(--ksl-blue); }
+  .filter-btn[data-phase="1"].active { background: var(--phase1); }
+  .filter-btn[data-phase="2"].active { background: var(--phase2); }
+  .filter-btn[data-phase="3"].active { background: var(--phase3); }
+  .filter-btn[data-phase="4"].active { background: var(--phase4); }
+
+  .phase-section { margin-bottom: 36px; }
+  .phase-section.hidden { display: none; }
+  .phase-header { border-radius: var(--radius) var(--radius) 0 0; padding: 16px 24px; display: flex; align-items: center; gap: 14px; color: white; }
+  .phase-1 .phase-header { background: linear-gradient(135deg, var(--phase1), #1d4ed8); }
+  .phase-2 .phase-header { background: linear-gradient(135deg, var(--phase2), #15803d); }
+  .phase-3 .phase-header { background: linear-gradient(135deg, var(--phase3), #b45309); }
+  .phase-4 .phase-header { background: linear-gradient(135deg, var(--phase4), #b91c1c); }
+  .phase-badge { background: rgba(255,255,255,0.2); border-radius: 50px; padding: 4px 14px; font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+  .phase-header h2 { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 800; }
+  .phase-header .phase-duration { font-size: 0.82rem; opacity: 0.85; margin-left: auto; white-space: nowrap; }
+
+  .validation-banner { background: #fffbeb; border: 1px solid #fbbf24; border-top: none; padding: 10px 20px; display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-family: 'Montserrat', sans-serif; font-weight: 700; color: #92400e; }
+
+  .phase-objectives { background: white; border: 1px solid var(--border); border-top: none; padding: 16px 24px; }
+  .phase-objectives h3 { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-light); margin-bottom: 10px; }
+  .objectives-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .objective-tag { background: var(--bg); border: 1px solid var(--border); border-radius: 50px; padding: 5px 12px; font-size: 0.78rem; font-weight: 500; }
+  .phase-1 .objective-tag { border-color: var(--phase1); color: var(--phase1); background: var(--phase1-light); }
+  .phase-2 .objective-tag { border-color: var(--phase2); color: var(--phase2); background: var(--phase2-light); }
+  .phase-3 .objective-tag { border-color: var(--phase3); color: var(--phase3); background: var(--phase3-light); }
+  .phase-4 .objective-tag { border-color: var(--phase4); color: var(--phase4); background: var(--phase4-light); }
+
+  .exercises-list { border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; }
+  .exercise-card { background: white; border-bottom: 1px solid var(--border); }
+  .exercise-card:last-child { border-bottom: none; }
+  .exercise-card-header { padding: 16px 20px; cursor: pointer; display: flex; align-items: center; gap: 14px; user-select: none; }
+  .exercise-card-header:hover { background: #f8fafc; }
+  .exercise-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.85rem; color: white; flex-shrink: 0; }
+  .phase-1 .exercise-num { background: var(--phase1); }
+  .phase-2 .exercise-num { background: var(--phase2); }
+  .phase-3 .exercise-num { background: var(--phase3); }
+  .phase-4 .exercise-num { background: var(--phase4); }
+  .exercise-title-block { flex: 1; min-width: 0; }
+  .exercise-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); }
+  .exercise-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .tag { font-size: 0.72rem; padding: 2px 9px; border-radius: 50px; font-weight: 600; background: var(--bg); color: var(--text-light); border: 1px solid var(--border); }
+  .chevron { font-size: 1.1rem; color: var(--text-light); transition: transform 0.25s; flex-shrink: 0; }
+  .exercise-card.open .chevron { transform: rotate(180deg); }
+  .exercise-body { display: none; padding: 0 20px 20px 66px; border-top: 1px solid var(--border); background: #fafbfc; }
+  .exercise-card.open .exercise-body { display: block; }
+  .exercise-section { margin-top: 16px; }
+  .exercise-section h4 { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-light); margin-bottom: 7px; }
+  .exercise-section p, .exercise-section li { font-size: 0.85rem; line-height: 1.65; color: var(--text); }
+  .exercise-section ul { padding-left: 18px; }
+  .exercise-section li { margin-bottom: 4px; }
+  .dosage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 6px; }
+  .dosage-item { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; text-align: center; }
+  .dosage-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-light); margin-bottom: 4px; }
+  .dosage-value { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.88rem; color: var(--text); }
+  .video-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border-radius: 50px; background: #dc2626; color: white; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.82rem; transition: all 0.2s; margin-right: 8px; }
+  .video-btn:hover { background: #b91c1c; }
+  .precaution-box { background: #fff5f5; border: 1px solid #fca5a5; border-left: 4px solid #dc2626; border-radius: 8px; padding: 10px 14px; font-size: 0.83rem; color: #7f1d1d; margin-top: 10px; }
+  .info-box { background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid var(--phase1); border-radius: 8px; padding: 10px 14px; font-size: 0.83rem; color: #1e3a5f; margin-top: 10px; }
+
+  footer { background: var(--ksl-blue); color: rgba(255,255,255,0.7); text-align: center; padding: 20px; font-size: 0.78rem; margin-top: 40px; }
+  footer .footer-inner { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; }
+  footer .footer-logo-zone { width: 50px; height: 38px; background: rgba(255,255,255,0.15); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: rgba(255,255,255,0.5); }
+  footer .footer-logo-zone img { height: 38px; opacity: 0.85; }
+  footer strong { color: white; }
+
+  @media (max-width: 600px) {
+    .header-inner { padding: 14px 16px; gap: 12px; }
+    .header-title h1 { font-size: 1rem; }
+    main { padding: 20px 12px 40px; }
+    .exercise-body { padding-left: 20px; }
+    .reco-grid { grid-template-columns: 1fr; }
+    .phase-header { flex-wrap: wrap; }
+    .phase-header .phase-duration { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-zone" id="headerLogo">Logo KSL</div>
+    <div class="header-title">
+      <h1>Protocole Post-Opératoire — Butée de Latarjet</h1>
+      <p>Kiné Sport Liffré — Programme d'exercices à domicile</p>
+    </div>
+  </div>
+</header>
+
+<div class="alert-24h">
+  <span>⚠️</span>
+  <span>RÈGLE DES 24H — Si votre douleur est plus forte le lendemain qu'avant la séance, réduisez l'intensité et prévenez votre kinésithérapeute</span>
+  <span>⚠️</span>
+</div>
+
+<main>
+
+  <!-- RECOMMANDATIONS -->
+  <div class="reco-section">
+    <div class="reco-header">
+      <span style="font-size:1.4rem">📋</span>
+      <h2>Recommandations éducatives — À lire avant de commencer</h2>
+    </div>
+    <div class="reco-grid">
+      <div class="reco-item">
+        <h3>🧊 Douleur &amp; gestion de l'inconfort</h3>
+        <p>Après votre opération, il est tout à fait normal de ressentir de la douleur. La glace (toujours avec une protection, 15 min/heure) réduit le gonflement. <strong>Une douleur entre 4 et 5/10 pendant vos exercices est acceptable</strong> — au-delà, réduisez l'amplitude ou arrêtez.</p>
+      </div>
+      <div class="reco-item">
+        <h3>📏 La règle des 24h</h3>
+        <p>Si après une séance votre douleur est <strong>plus forte le lendemain</strong> qu'avant, vous en avez fait trop. Réduisez l'intensité et informez votre kinésithérapeute.</p>
+      </div>
+      <div class="reco-item">
+        <h3>🦺 L'écharpe : votre alliée</h3>
+        <p>Portez-la <strong>en permanence les premières semaines</strong>, y compris la nuit, sauf pendant vos exercices ou votre toilette. Ne la retirez pas sans l'accord de votre chirurgien ou kinésithérapeute.</p>
+      </div>
+      <div class="reco-item">
+        <h3>🔄 La rotation externe : une limite à respecter</h3>
+        <p>Pendant les <strong>3 premières semaines</strong>, le coude collé au corps, votre main ne doit pas dépasser la ligne du ventre vers l'extérieur. Cette limitation est temporaire et sera levée progressivement !</p>
+      </div>
+      <div class="reco-item">
+        <h3>🩹 Soin de la cicatrice (à partir de J21)</h3>
+        <p><strong>Uniquement avec l'accord de votre infirmière :</strong> appliquez une crème hydratante neutre et mobilisez doucement la peau dans toutes les directions avec deux doigts (haut, bas, gauche, droite, petits cercles). <strong>3 à 5 min, 2×/jour.</strong> Si rougeur ou gonflement, arrêtez et contactez votre infirmière.</p>
+      </div>
+      <div class="reco-item">
+        <h3>🏃 Activité cardiovasculaire : bougez !</h3>
+        <p>Maintenez une <strong>activité cardio dès les premiers jours</strong> : marche, vélo d'appartement, natation (jambes uniquement au début). Bouger favorise la cicatrisation et préserve votre moral !</p>
+      </div>
+      <div class="reco-item">
+        <h3>⏳ Soyez patient(e)</h3>
+        <p>La cicatrisation interne prend <strong>plusieurs mois</strong>. C'est pourquoi le retour au sport se fait progressivement. Ce n'est pas un manque de confiance en vous — c'est respecter le temps de votre biologie.</p>
+      </div>
+      <div class="reco-item">
+        <h3>🏅 Retour au sport : par étapes</h3>
+        <p>Le retour au sport se fait <strong>par paliers</strong>. Les sports de contact et de collision ne seront envisagés qu'à partir de <strong>6 à 8 mois</strong> après l'opération selon votre progression.</p>
+      </div>
+      <div class="reco-item alert-item">
+        <h3>🚨 Signes qui doivent vous alerter</h3>
+        <p>Contactez votre chirurgien ou kinésithérapeute si : douleur brutale et intense, gonflement soudain, sensation d'instabilité de l'épaule, fièvre ou rougeurs autour de la cicatrice.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTRES -->
+  <div class="filters">
+    <span class="filters-label">Filtrer :</span>
+    <button class="filter-btn active" data-phase="all" onclick="filterPhase('all')">Toutes les phases</button>
+    <button class="filter-btn" data-phase="1" onclick="filterPhase('1')">Phase I — Protection</button>
+    <button class="filter-btn" data-phase="2" onclick="filterPhase('2')">Phase II — Mobilité</button>
+    <button class="filter-btn" data-phase="3" onclick="filterPhase('3')">Phase III — Force</button>
+    <button class="filter-btn" data-phase="4" onclick="filterPhase('4')">Phase IV — Sport</button>
+  </div>
+
+  <!-- PHASE I -->
+  <div class="phase-section phase-1" id="phase-1">
+    <div class="phase-header">
+      <span class="phase-badge">Phase I</span>
+      <h2>Protection &amp; Mobilisation précoce</h2>
+      <span class="phase-duration">📅 Semaines 0 à 4</span>
+    </div>
+    <div class="validation-banner">⚠️ Chaque exercice de cette phase doit être validé par votre kinésithérapeute avant d'être réalisé à domicile. Ne débutez aucun exercice sans son accord.</div>
+    <div class="phase-objectives">
+      <h3>Objectifs de la phase</h3>
+      <div class="objectives-grid">
+        <span class="objective-tag">Douleur &lt; 3/10 au repos</span>
+        <span class="objective-tag">Quick DASH &lt; 60%</span>
+        <span class="objective-tag">Flexion passive 120°</span>
+        <span class="objective-tag">ABD passive 90°</span>
+        <span class="objective-tag">Rotation externe passive 30°</span>
+        <span class="objective-tag">Maîtrise mouvement scapulaire</span>
+      </div>
+    </div>
+    <div class="exercises-list">
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">1</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Exercices scapulaires actifs</div>
+            <div class="exercise-tags"><span class="tag">🦴 Scapulaire</span><span class="tag">Dans l'attelle</span><span class="tag">Dès J1</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Activer précocement les muscles péri-scapulaires (trapèze, rhomboïdes, grand dentelé) dès J1 post-opératoire. Maintenir le contrôle neuromusculaire de la scapula pendant la phase d'immobilisation.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient assis ou debout, <strong>bras le long du corps dans l'attelle les premières semaines</strong>. Réalise successivement et de façon consciente et lente : haussement d'épaules (élévation), abaissement, rétraction (serrer les omoplates), protraction (pousser les omoplates vers l'avant), puis rotation de la scapula. Chaque mouvement est tenu 2 à 3 secondes avant de relâcher.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">15 à 20</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2-3s tenue</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/pN_QEJNY3kc" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">2</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Mobilisation active des articulations adjacentes</div>
+            <div class="exercise-tags"><span class="tag">🤝 Coude / Poignet / Main</span><span class="tag">Anti-raideur</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Maintenir la mobilité du coude, du poignet et de la main pendant la phase d'immobilisation. Prévenir la raideur, favoriser le retour veineux et réduire l'œdème distal.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient assis, bras dans l'écharpe. Réalise successivement : flexion/extension du coude, pronation/supination de l'avant-bras, flexion/extension et circumduction du poignet, ouverture/fermeture de la main et écartement des doigts. Mouvements lents et complets.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10 / mvt</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">Lent &amp; contrôlé</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="exercise-section">
+            <h4>🎬 Vidéos</h4>
+            <a href="https://www.youtube.com/watch?v=ps9bPY2VDR0" target="_blank" class="video-btn">▶ Mobilisation du poignet</a>
+            <a href="https://www.youtube.com/watch?v=cNbFI8Gft4A" target="_blank" class="video-btn">▶ Mobilisation du coude</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">3</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Isométrie sous-maximale des rotateurs en position neutre</div>
+            <div class="exercise-tags"><span class="tag">💪 Coiffe des rotateurs</span><span class="tag">Isométrie</span><span class="tag">Dans l'attelle</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Maintenir une activation musculaire minimale de la coiffe des rotateurs sans stress sur les structures cicatricielles. Prévenir l'amyotrophie précoce.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Exercice réalisé <strong>dans l'attelle</strong>. Patient debout ou assis, bras le long du corps en rotation neutre. Réalise une contraction isométrique sous-maximale (30-40% de l'effort maximal) en rotation interne et en rotation externe contre un support fixe (mur, cadre de porte) ou contre la main controlatérale. Pas de mouvement visible — uniquement une poussée douce et maintenue.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">5s contraction / 5s relâche</div></div>
+              <div class="dosage-item"><div class="dosage-label">Intensité</div><div class="dosage-value">30-40% max</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/kWtMKNnjyd0" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">4</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">PROM en flexion — Glissé sur table</div>
+            <div class="exercise-tags"><span class="tag">📐 Flexion passive</span><span class="tag">Anti-raideur</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Maintenir et progressivement restaurer l'amplitude de flexion de l'épaule de façon passive. Prévenir la raideur post-opératoire précoce tout en protégeant les structures cicatricielles.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient assis ou debout face à une table. La main du côté opéré est posée sur la table. Le patient laisse glisser son bras vers l'avant en se penchant légèrement, utilisant le poids du bras pour augmenter progressivement la flexion. Mouvement doux, lent, sans forcer.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tenue</div><div class="dosage-value">2-3s fin amplitude</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="precaution-box">⚠️ Si la douleur dépasse 4-5/10, réduisez l'amplitude et informez votre kinésithérapeute.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/UIgptTUBj2I" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">5</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Serratus punch — Allongé (à partir de S3)</div>
+            <div class="exercise-tags"><span class="tag">💪 Grand dentelé</span><span class="tag">Dès S3</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Activer précocement le grand dentelé, muscle clé de la stabilisation scapulaire et de la protraction, dès la 3ème semaine post-opératoire.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient allongé sur le dos, bras tendu vers le plafond à 90° de flexion. Sans plier le coude, le patient pousse le bras vers le plafond en décollant l'omoplate du sol (protraction scapulaire), puis revient lentement en position de départ. Le mouvement est minime mais précis — c'est l'omoplate qui bouge, pas le bras.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">1</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">5 → 10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="info-box">ℹ️ À débuter à partir de la semaine 3, uniquement si les exercices précédents sont non douloureux.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/K-IVYMB4zEE" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">6</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">AROM aidée en flexion — Progression par étapes</div>
+            <div class="exercise-tags"><span class="tag">📐 Flexion active aidée</span><span class="tag">Progression S0→S3</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Initier une mobilisation active aidée de l'épaule en flexion, en progression par étapes selon la douleur et la cicatrisation.</p></div>
+          <div class="exercise-section"><h4>📋 Description &amp; Progression</h4>
+            <ul>
+              <li><strong>S0 à S2 — Allongé :</strong> La main du bras sain guide doucement le bras opéré vers le haut en flexion. Le bras opéré se laisse porter.</li>
+              <li><strong>S2 à S3 — Assis :</strong> Même principe en position assise.</li>
+              <li><strong>À partir de S3 — Avec bâton :</strong> Les deux mains tiennent un bâton. Le bras sain pousse le bâton vers le haut. <strong>Uniquement si les étapes précédentes sont non douloureuses.</strong></li>
+            </ul>
+          </div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tenue</div><div class="dosage-value">2-3s fin amplitude</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">4×/jour</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/b3omyi7Aat0" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE II -->
+  <div class="phase-section phase-2" id="phase-2">
+    <div class="phase-header">
+      <span class="phase-badge">Phase II</span>
+      <h2>Restauration de la mobilité fonctionnelle</h2>
+      <span class="phase-duration">📅 Semaines 4 à 8</span>
+    </div>
+    <div class="validation-banner">⚠️ Chaque exercice de cette phase doit être validé par votre kinésithérapeute avant d'être réalisé à domicile. Ne débutez aucun exercice sans son accord.</div>
+    <div class="phase-objectives">
+      <h3>Objectifs de la phase</h3>
+      <div class="objectives-grid">
+        <span class="objective-tag">Douleur &lt; 3/10 en actif</span>
+        <span class="objective-tag">Quick DASH &lt; 40%</span>
+        <span class="objective-tag">Flexion active 120°</span>
+        <span class="objective-tag">ABD active 120°</span>
+        <span class="objective-tag">Rotation externe 45°</span>
+        <span class="objective-tag">Fatigue protocol : 20 reps sans compensation</span>
+        <span class="objective-tag">Test dyskinésie scapulaire normal</span>
+        <span class="objective-tag">JART &lt; 3° d'erreur</span>
+      </div>
+    </div>
+    <div class="exercises-list">
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">1</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Rotation externe en décubitus latéral</div>
+            <div class="exercise-tags"><span class="tag">💪 Infra-épineux / Petit rond</span><span class="tag">Sans résistance</span><span class="tag">Volume élevé</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Activer le muscle infra-épineux et le petit rond en position déclive pour initier le réveil de la coiffe des rotateurs externes. Travail en volume élevé, faible résistance.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient allongé sur le côté sain, bras opéré le long du corps, coude fléchi à 90°. Le patient réalise une rotation externe en soulevant lentement l'avant-bras vers le plafond, progressivement au-delà de la position neutre. Retour lent et contrôlé. Pas de compensation du tronc.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">2 → 3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">15 → 25</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="info-box">ℹ️ Commencer par 2 séries × 15 répétitions et augmenter progressivement jusqu'à 3 × 25.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/watch?v=v5bPOsQbq7g" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">2</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Serratus punch — À 4 pattes</div>
+            <div class="exercise-tags"><span class="tag">💪 Grand dentelé</span><span class="tag">⛓ Chaîne fermée</span><span class="tag">Mise en charge</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer le grand dentelé en chaîne fermée avec mise en charge progressive. Améliorer la stabilisation scapulaire dynamique et normaliser le rythme scapulo-huméral.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient à 4 pattes, mains sous les épaules, genoux sous les hanches. Il pousse le sol avec les deux mains en écartant les omoplates (protraction maximale), puis revient lentement en position neutre. Progression vers un appui unilatéral côté opéré si non douloureux.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">1</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">15 max</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/RUxdFxy4HGI" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">3</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">AROM en flexion active</div>
+            <div class="exercise-tags"><span class="tag">📐 Flexion active</span><span class="tag">Sans résistance</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Restaurer l'amplitude active en flexion, activer le deltoïde antérieur et le sus-épineux en chaîne ouverte, tout en travaillant le rythme scapulo-huméral.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout ou assis, bras le long du corps. Il élève lentement le bras opéré vers l'avant, pouce vers le haut, progressivement au-delà de la hauteur de l'épaule. Retour lent et contrôlé. Pas de compensation du tronc ni de haussement d'épaule.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">2 → 3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">15 → 25</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/k-WNso7_Wjg" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">4</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Étirements en rotation externe au bâton</div>
+            <div class="exercise-tags"><span class="tag">🔄 Rotation externe</span><span class="tag">🧘 Étirement long</span><span class="tag">Anti-raideur</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Lutter contre la raideur en rotation externe qui apparaît typiquement entre la 5ème et 6ème semaine. Associer un étirement long à un travail de force dans le même secteur angulaire.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient allongé sur le dos, assis ou debout, coude fléchi à 90°, bras le long du corps. Les deux mains tiennent un bâton. Le bras sain pousse doucement le bâton vers l'extérieur, entraînant le bras opéré en rotation externe jusqu'à la limite de l'inconfort. Maintien prolongé, puis légère contraction isométrique en fin d'amplitude avant de relâcher et d'aller un peu plus loin.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">3 à 5</div></div>
+              <div class="dosage-item"><div class="dosage-label">Maintien</div><div class="dosage-value">1 à 2 minutes</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">4×/jour minimum</div></div>
+            </div>
+          </div>
+          <div class="precaution-box">⚠️ Ne jamais forcer brutalement. L'étirement doit être progressif et maintenu longuement.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/watch?v=ZbUoLkxYVMY" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">5</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Proprioception de base — Appuis au mur</div>
+            <div class="exercise-tags"><span class="tag">🧠 Proprioception</span><span class="tag">⛓ Chaîne fermée</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Initier le réveil neuromusculaire de l'épaule en chaîne fermée, activer les stabilisateurs profonds de la gléno-humérale et de la scapula.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout face au mur, main du côté opéré à plat sur le mur à hauteur d'épaule. Il exerce une légère poussée contre le mur et maintient la position en cherchant à stabiliser l'omoplate. Progression en éloignant progressivement les pieds du mur.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">1</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">15 max</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tenue</div><div class="dosage-value">3-5s / appui</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/jour</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/JAsDbxTGYRU" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE III -->
+  <div class="phase-section phase-3" id="phase-3">
+    <div class="phase-header">
+      <span class="phase-badge">Phase III</span>
+      <h2>Force &amp; Stabilité</h2>
+      <span class="phase-duration">📅 Semaines 8 à 16 (min. 6 sem. post-op)</span>
+    </div>
+    <div class="validation-banner">⚠️ Chaque exercice de cette phase doit être validé par votre kinésithérapeute avant d'être réalisé à domicile. Ne débutez aucun exercice sans son accord.</div>
+    <div class="phase-objectives">
+      <h3>Objectifs de la phase</h3>
+      <div class="objectives-grid">
+        <span class="objective-tag">Pas d'appréhension clinique</span>
+        <span class="objective-tag">Quick DASH &lt; 20%</span>
+        <span class="objective-tag">AROM &gt; 90% côté opposé</span>
+        <span class="objective-tag">TROM &gt; 90% côté opposé</span>
+        <span class="objective-tag">Force dynamo &gt; 80% (RE/RI à 0° ABD)</span>
+        <span class="objective-tag">JART &gt; 90° — &lt; 3° erreur</span>
+        <span class="objective-tag">Test dyskinésie avec poids normal</span>
+      </div>
+    </div>
+    <div class="exercises-list">
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">1</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Rotation externe avec élastique</div>
+            <div class="exercise-tags"><span class="tag">💪 Infra-épineux / Petit rond</span><span class="tag">⛓ Chaîne ouverte</span><span class="tag">Élastique</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer la coiffe des rotateurs externes en chaîne ouverte avec résistance progressive. Travail en force endurance (8 à 12 RM, 3 à 6 séries).</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout, coude fléchi à 90°, bras le long du corps, une serviette roulée placée entre le coude et le thorax. L'élastique est fixé devant lui. Il tire l'élastique vers l'extérieur en rotation externe, de façon lente et contrôlée, sans décoller le coude du corps. Retour lent et contrôlé.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 → 6</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">8 à 12</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/_FywCQObSFE" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">2</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Rotation interne avec élastique</div>
+            <div class="exercise-tags"><span class="tag">💪 Sous-scapulaire</span><span class="tag">⛓ Chaîne ouverte</span><span class="tag">Élastique</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer le sous-scapulaire et les rotateurs internes en chaîne ouverte. Rééquilibrer le ratio rotateurs externes/internes.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout, coude fléchi à 90°, bras légèrement décollé du corps (pas de serviette entre le coude et le thorax). L'élastique est fixé du côté opposé au bras opéré. Le patient amène lentement son avant-bras vers le ventre en rotation interne, de façon lente et contrôlée. Retour lent et contrôlé.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 → 6</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">8 à 12</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/WeV1cCH6E_I" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">3</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Trapèze inférieur — Y en décubitus ventral</div>
+            <div class="exercise-tags"><span class="tag">💪 Trapèze inférieur</span><span class="tag">⛓ Chaîne ouverte</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer le trapèze inférieur, muscle clé de la stabilisation scapulaire et de l'abaissement de la scapula. Corriger les déséquilibres musculaires péri-scapulaires.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient allongé sur le ventre, bras en position Y (environ 120° de flexion), pouces vers le haut. Il élève lentement les deux bras en cherchant à tirer les omoplates vers le bas et vers la colonne vertébrale. Maintien en fin d'amplitude puis retour lent.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">1</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10 à 15</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s tenue / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/IcdQGfRHTw4" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">4</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Push-up plus (pompes avec plus)</div>
+            <div class="exercise-tags"><span class="tag">💪 Grand dentelé</span><span class="tag">⛓ Chaîne fermée</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer le grand dentelé en chaîne fermée avec mise en charge progressive. Améliorer la stabilisation scapulaire dynamique sous charge.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient en position de pompe (genoux au sol dans un premier temps, puis pieds au sol). Après avoir descendu et remonté en pompe classique, il ajoute une poussée supplémentaire en fin de mouvement en écartant les omoplates (protraction maximale). Retour lent et contrôlé.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 → 6</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">8 à 12</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s / 1s poussée</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="info-box">ℹ️ Commencer genoux au sol, puis progresser vers pieds au sol.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/watch?v=qNQw_ulhkSE" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">5</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Développé militaire avec élastique (overhead press)</div>
+            <div class="exercise-tags"><span class="tag">💪 Overhead</span><span class="tag">⛓ Chaîne ouverte</span><span class="tag">Élastique léger</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer les stabilisateurs scapulaires et la coiffe des rotateurs en position overhead, en intégrant la chaîne cinétique complète.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout, élastique <strong>léger</strong> fixé sous les pieds. Coude fléchi à 90°, bras en position de lancer (épaule à 90° d'abduction, coude à 90°). Il pousse lentement vers le haut jusqu'à l'extension complète du coude au-dessus de la tête, en maintenant une bonne stabilisation scapulaire. Retour lent et contrôlé.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 → 6</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">8 à 12</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/esXp7zH_EGo" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">6</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Rotation externe 90/90 avec élastique ⭐ Second temps</div>
+            <div class="exercise-tags"><span class="tag">💪 Infra-épineux</span><span class="tag">90° abduction</span><span class="tag">2ème partie Phase III</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer les rotateurs externes en position d'abduction à 90°, position fonctionnelle clé pour les gestes sportifs overhead et les lancers.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout, bras opéré à 90° d'abduction, coude fléchi à 90°. L'élastique est fixé devant lui. Il réalise une rotation externe en amenant lentement l'avant-bras vers le haut jusqu'à la verticale, en maintenant le bras à 90° d'abduction. Retour lent et contrôlé.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 → 6</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">8 à 12</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="precaution-box">⚠️ À débuter dans un second temps de la Phase III, après maîtrise des exercices précédents et accord de votre kinésithérapeute.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/PTi9pfttH64" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">7</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Rotation interne 90/90 avec élastique ⭐ Second temps</div>
+            <div class="exercise-tags"><span class="tag">💪 Sous-scapulaire</span><span class="tag">90° abduction</span><span class="tag">2ème partie Phase III</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer les rotateurs internes en position d'abduction à 90°. Rééquilibrer le ratio rotateurs externes/internes en position fonctionnelle et préparer les gestes de lancer.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout, bras opéré à 90° d'abduction, coude fléchi à 90°, avant-bras pointant vers le plafond. L'élastique est fixé derrière lui. Il amène lentement l'avant-bras vers le bas en rotation interne jusqu'à l'horizontale, en maintenant le bras à 90° d'abduction. <strong>Le retour vers la position de départ doit être lent et parfaitement contrôlé — ne pas laisser l'élastique ramener le bras passivement.</strong></p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 → 6</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">8 à 12</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="precaution-box">⚠️ À débuter dans un second temps de la Phase III, après maîtrise des exercices précédents et accord de votre kinésithérapeute.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/bveOya6jsfs" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">8</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Tirage en décubitus ventral — Pattern traction ⭐ Second temps</div>
+            <div class="exercise-tags"><span class="tag">💪 Grand dorsal / Trapèze inf.</span><span class="tag">Élastique faible résistance</span><span class="tag">2ème partie Phase III</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Renforcer le grand dorsal, le trapèze inférieur et les rhomboïdes en reproduisant le pattern de traction (pull up) en décharge. Intégrer la chaîne cinétique postérieure en éliminant les compensations du tronc.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient allongé sur le ventre sur une table ou un banc, bras opéré tendu devant lui au-dessus de la tête, élastique de <strong>faible résistance</strong> fixé devant et en hauteur. En reproduisant le mouvement d'une traction, il tire l'élastique vers le bas en fléchissant le coude et en amenant celui-ci vers la hanche, comme s'il cherchait à mettre son coude dans sa poche. L'omoplate s'abaisse et se rétracte. Retour lent et contrôlé bras tendu.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 → 6</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10 à 20</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">2s / 2s</div></div>
+              <div class="dosage-item"><div class="dosage-label">Douleur</div><div class="dosage-value">≤ 4-5/10</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/semaine</div></div>
+            </div>
+          </div>
+          <div class="precaution-box">⚠️ À débuter dans un second temps de la Phase III, après maîtrise des exercices précédents et accord de votre kinésithérapeute.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/b5Nf6QDJ_Qw" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE IV -->
+  <div class="phase-section phase-4" id="phase-4">
+    <div class="phase-header">
+      <span class="phase-badge">Phase IV</span>
+      <h2>Retour au sport</h2>
+      <span class="phase-duration">📅 Semaines 16 à 24+</span>
+    </div>
+    <div class="validation-banner">⚠️ Chaque exercice de cette phase doit être validé par votre kinésithérapeute avant d'être réalisé à domicile. Ne débutez aucun exercice sans son accord.</div>
+    <div class="phase-objectives">
+      <h3>Objectifs de la phase</h3>
+      <div class="objectives-grid">
+        <span class="objective-tag">Tests retour au sport validés (selon sport)</span>
+        <span class="objective-tag">Sports overhead : KIOC &gt; 90%</span>
+        <span class="objective-tag">90/90 Wall dribble test</span>
+        <span class="objective-tag">Prone Ball drop test</span>
+        <span class="objective-tag">Modified pull up &gt; 12 (H) / &gt; 4 (F)</span>
+        <span class="objective-tag">Contact/collision : min. 6-8 mois post-op</span>
+      </div>
+    </div>
+    <div class="exercises-list">
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">1</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Pompes pliométriques</div>
+            <div class="exercise-tags"><span class="tag">⚡ Pliométrie</span><span class="tag">⛓ Chaîne fermée</span><span class="tag">Force + Vitesse</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Développer la puissance musculaire du membre supérieur en chaîne fermée, en associant force et vitesse. Préparer l'épaule aux contraintes dynamiques et aux efforts explosifs sportifs.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient en position de pompe. Il réalise une pompe explosive en poussant suffisamment fort pour décoller les mains du sol, puis réceptionne en douceur en fléchissant les coudes pour amortir. Progression possible vers un clap des mains.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3 à 5</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">8 à 12</div></div>
+              <div class="dosage-item"><div class="dosage-label">Tempo</div><div class="dosage-value">Explosif / amorti contrôlé</div></div>
+              <div class="dosage-item"><div class="dosage-label">Récupération</div><div class="dosage-value">2 min / série</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2-3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="precaution-box">⚠️ Commencer <strong>sur les genoux</strong> avant de progresser vers les pieds au sol.</div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/iO0sT5FDgj4" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">2</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Lancer et réception contre un mur</div>
+            <div class="exercise-tags"><span class="tag">⚡ Pliométrie</span><span class="tag">⛓ Chaîne ouverte</span><span class="tag">Ballon</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Développer la puissance et la réactivité musculaire du membre supérieur en chaîne ouverte. Associer force et vitesse dans un geste fonctionnel de lancer/réception.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout face à un mur, à environ 1 mètre de distance. Il lance un ballon (si possible lesté) contre le mur à deux mains dans un premier temps, puis à une main côté opéré. Il réceptionne le ballon en retour en contrôlant l'amorti. Progression en augmentant la distance ou la vitesse du lancer.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10 à 15</div></div>
+              <div class="dosage-item"><div class="dosage-label">Intensité</div><div class="dosage-value">70% → 100%</div></div>
+              <div class="dosage-item"><div class="dosage-label">Récupération</div><div class="dosage-value">2 min / série</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2-3×/semaine</div></div>
+            </div>
+          </div>
+          <div class="info-box">ℹ️ Commencer à 2 mains puis 1 main. Débuter à 70% d'intensité. <strong>À 100%, l'objectif est de faire le plus de bruit possible à l'impact contre le mur !</strong></div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/Q7s9a2dR0lI" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+      <div class="exercise-card" onclick="toggleCard(this)">
+        <div class="exercise-card-header">
+          <div class="exercise-num">3</div>
+          <div class="exercise-title-block">
+            <div class="exercise-name">Travail d'éjection et de lancer progressif en distance</div>
+            <div class="exercise-tags"><span class="tag">⚡ Lancer</span><span class="tag">Chaîne cinétique complète</span><span class="tag">Retour au sport</span></div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="exercise-body">
+          <div class="exercise-section"><h4>🎯 Objectif</h4><p>Réintroduire progressivement le geste de lancer en augmentant la distance et la vitesse. Travailler l'intégration de la chaîne cinétique complète dans un geste fonctionnel sportif.</p></div>
+          <div class="exercise-section"><h4>📋 Description</h4><p>Patient debout, ballon en main. Il réalise un lancer à une main en intégrant la rotation du tronc et le transfert de poids d'un pied à l'autre. Débuter à courte distance (3-5 mètres) à faible intensité, augmenter progressivement la distance et la vitesse selon les séances.</p></div>
+          <div class="exercise-section"><h4>💊 Dosage</h4>
+            <div class="dosage-grid">
+              <div class="dosage-item"><div class="dosage-label">Séries</div><div class="dosage-value">3</div></div>
+              <div class="dosage-item"><div class="dosage-label">Répétitions</div><div class="dosage-value">10 à 15</div></div>
+              <div class="dosage-item"><div class="dosage-label">Distance départ</div><div class="dosage-value">3-5 mètres</div></div>
+              <div class="dosage-item"><div class="dosage-label">Intensité</div><div class="dosage-value">70% → 100%</div></div>
+              <div class="dosage-item"><div class="dosage-label">Récupération</div><div class="dosage-value">2 min / série</div></div>
+              <div class="dosage-item"><div class="dosage-label">Fréquence</div><div class="dosage-value">2×/semaine</div></div>
+            </div>
+          </div>
+          <div class="exercise-section"><a href="https://www.youtube.com/shorts/fkyorw1QNzY" target="_blank" class="video-btn">▶ Voir la vidéo</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo-zone" id="footerLogo">KSL</div>
+    <strong>Kiné Sport Liffré</strong>
+  </div>
+  <p>Document réservé à usage thérapeutique — Protocole post-opératoire Butée de Latarjet</p>
+  <p style="margin-top:4px; font-size:0.72rem">Basé sur les données probantes — Beletsky et al. 2020, Bradley et al. 2021, Frantz et al. 2020, Reddy et al. 2024</p>
+</footer>
+
+<script>
+function toggleCard(card) { card.classList.toggle('open'); }
+function filterPhase(phase) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-phase="' + phase + '"]').classList.add('active');
+  document.querySelectorAll('.phase-section').forEach(s => {
+    if (phase === 'all') { s.classList.remove('hidden'); }
+    else { s.id === 'phase-' + phase ? s.classList.remove('hidden') : s.classList.add('hidden'); }
+  });
+}
+</script>
+</body>
+</html>
